@@ -1,0 +1,7 @@
+{
+  "address": ":8080",
+  "difficulty": 4,
+  "ttl": "5m",
+  "read_timeout": "30s",
+  "write_timeout": "30s"
+}

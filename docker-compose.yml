@@ -1,0 +1,18 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "8081:8080"
+    command: ["./server", "-config", "/root/config/config.json"]
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    depends_on:
+      - server
+    command: ["./client", "-address", "server:8080"]
+    profiles:
+      - test
